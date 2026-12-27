@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-27T21:59:28+09:00",
+  "checker": {
+    "source": "https://pickle.com/i/{code} → <script id=\"invite-link-data\"> → invite.accepting",
+    "schedule": "하루 3회 · 06:30 / 12:30 / 20:30 KST (GitHub Actions · .github/workflows/check-invites.yml)",
+    "script": "scripts/check_invites.py",
+    "note": "공개 초대 페이지에서 accepting:true로 확인된 운영자 코드만 수록합니다. 남은 자리 숫자는 피클이 공개하지 않으므로 자동 표기하지 않으며, 작성자가 직접 입력한 미검증 값만 표시합니다. inviter_name 등 다른 개인정보는 읽지도 저장하지도 않습니다."
+  },
+  "codes": [
+    {
+      "id": "op-7q4",
+      "code": "7Q4BQQQXBNNR",
+      "service": "pickle",
+      "owner_type": "operator",
+      "operator_name": "나혼자랩",
+      "label": "운영자 초대",
+      "invite_url": "https://pickle.com/i/7Q4BQQQXBNNR",
+      "accepting": true,
+      "checked_at": "2026-12-27T21:59:28+09:00",
+      "success_votes": 0,
+      "closed_reports": 0,
+      "seats_note": null,
+      "created_at": "2026-12-18T09:00:00+09:00"
+    },
+    {
+      "id": "op-lz",
+      "code": "LZJX5GPXS5BH",
+      "service": "pickle",
+      "owner_type": "operator",
+      "operator_name": "나혼자랩",
+      "label": "운영자 초대",
+      "invite_url": "https://pickle.com/i/LZJX5GPXS5BH",
+      "accepting": true,
+      "checked_at": "2026-12-27T21:59:28+09:00",
+      "success_votes": 0,
+      "closed_reports": 0,
+      "seats_note": null,
+      "created_at": "2026-12-18T09:00:00+09:00"
+    },
+    {
+      "id": "op-c24",
+      "code": "C24NG96ZWFWH",
+      "service": "pickle",
+      "owner_type": "operator",
+      "operator_name": "나혼자랩",
+      "label": "운영자 초대",
+      "invite_url": "https://pickle.com/i/C24NG96ZWFWH",
+      "accepting": true,
+      "checked_at": "2026-12-27T21:59:28+09:00",
+      "success_votes": 0,
+      "closed_reports": 0,
+      "seats_note": null,
+      "created_at": "2026-12-25T19:00:00+09:00"
+    }
+  ]
+}

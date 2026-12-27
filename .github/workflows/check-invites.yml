@@ -1,0 +1,44 @@
+name: Check invite codes
+
+# 하루 3회(06:30 / 12:30 / 20:30 KST) 공개 초대 페이지의 invite.accepting 값을 확인해
+# codes.json을 갱신합니다. 변경이 있을 때만 커밋합니다.
+# 공개 저장소이므로 GitHub Actions 사용은 무료(0원)입니다.
+on:
+  schedule:
+    - cron: '30 21 * * *'  # 06:30 KST (전날 21:30 UTC)
+    - cron: '30 3 * * *'   # 12:30 KST (03:30 UTC)
+    - cron: '30 11 * * *'  # 20:30 KST (11:30 UTC)
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: check-invites
+  cancel-in-progress: false
+
+jobs:
+  check-invites:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Check invite accepting (serial, 2s interval)
+        id: check
+        run: python3 scripts/check_invites.py
+
+      - name: Commit codes.json only when it changed
+        if: always()
+        run: |
+          set -e
+          if git diff --quiet -- codes.json; then
+            echo "codes.json 변경 없음 — 커밋하지 않습니다."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add codes.json
+          git commit -m "chore: invite accepting 확인 시각 갱신 ($(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M KST'))"
+          git push

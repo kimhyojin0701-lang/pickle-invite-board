@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kimhyojin0701-lang.github.io/pickle-invite-board/sitemap.xml

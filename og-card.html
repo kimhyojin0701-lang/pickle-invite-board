@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>OG share card — Pickle Invite Survival Board</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 1200px; height: 630px; overflow: hidden; }
+    body {
+      font-family: "Pretendard Variable", Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", "Noto Sans CJK KR", "Malgun Gothic", sans-serif;
+      background: #ffffff;
+      color: #0b1630;
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      border-top: 18px solid #0f2557;
+      border-bottom: 18px solid #0f2557;
+      word-break: keep-all;
+    }
+    .left { padding: 52px 24px 44px 64px; display: flex; flex-direction: column; justify-content: space-between; }
+    .eyebrow { font-size: 19px; font-weight: 800; letter-spacing: 0.18em; color: #1a3f86; }
+    h1 { font-size: 78px; line-height: 1.08; letter-spacing: -0.04em; font-weight: 800; margin-top: 14px; }
+    h1 span { color: #0f2557; }
+    .sub { margin-top: 20px; font-size: 26px; line-height: 1.45; color: #4d5970; font-weight: 600; }
+    .sub strong { color: #0b1630; }
+    .foot { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; font-size: 22px; font-weight: 800; color: #0f2557; }
+    .foot .url { background: #eef2f7; border-radius: 999px; padding: 8px 18px; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 20px; letter-spacing: 0.01em; white-space: nowrap; }
+    .right { background: #0f2557; color: #fff; padding: 52px 48px; display: flex; flex-direction: column; justify-content: center; gap: 18px; }
+    .panel-label { font-size: 16px; font-weight: 800; letter-spacing: 0.2em; color: #b9c7e6; }
+    .pill { display: flex; align-items: center; gap: 14px; background: rgba(255,255,255,0.09); border: 1.5px solid rgba(255,255,255,0.18); border-radius: 18px; padding: 18px 22px; font-size: 27px; font-weight: 800; }
+    .dot { width: 16px; height: 16px; border-radius: 50%; flex: none; }
+    .pill.open { color: #8ff0bd; }
+    .pill.open .dot { background: #8ff0bd; }
+    .pill.closed { color: #ffb3b3; }
+    .pill.closed .dot { background: #ffb3b3; }
+    .pill.pending { color: #ffe08a; }
+    .pill.pending .dot { background: #ffe08a; border-radius: 50%; }
+    .note { margin-top: 8px; font-size: 19px; line-height: 1.5; color: #d5def2; font-weight: 500; }
+  </style>
+</head>
+<body>
+  <div class="left">
+    <div>
+      <p class="eyebrow">PICKLE · MUSE INVITE SURVIVAL BOARD</p>
+      <h1>지금 열리는<br><span>피클 초대 코드만</span></h1>
+      <p class="sub"><strong>accepting 확인</strong> · 1클릭 복사 · 직접 열기<br>가입 성공 / 마감 투표 · 누구나 등록·즉시 삭제</p>
+    </div>
+    <div class="foot">
+      <span class="url">kimhyojin0701-lang.github.io/pickle-invite-board</span>
+      <span>0원 · 비공식 커뮤니티 보드</span>
+    </div>
+  </div>
+  <div class="right">
+    <p class="panel-label">LIVE STATUS</p>
+    <div class="pill open"><span class="dot"></span>열림 (accepting 확인)</div>
+    <div class="pill closed"><span class="dot"></span>마감</div>
+    <div class="pill pending"><span class="dot"></span>확인 대기</div>
+    <p class="note">남은 자리 추정 숫자는 표시하지 않아요.<br>열림 / 마감만 정직하게.</p>
+  </div>
+</body>
+</html>
