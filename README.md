@@ -3,8 +3,13 @@
 지금 열리는(가입 가능한) 피클·뮤즈 초대 코드만 모아 **1클릭 복사 · 직접 열기 · 생존 투표**를 제공하는 0원 정적 웹입니다.
 
 - 라이브: <https://kimhyojin0701-lang.github.io/pickle-invite-board/>
-- 호스팅: GitHub Pages (`main` 브랜치 루트 · `.nojekyll`)
+- 호스팅: GitHub Pages (`gh-pages` 브랜치 루트 · `.nojekyll`) — `gh-pages`에 푸시하면 자동 게시됩니다.
 - 피클(Pickle)·뮤즈(Muse) 공식 서비스가 아니며, 상표는 각 권리자에게 있습니다.
+
+## 브랜치 구조
+
+- `main`: 소스(사이트 파일·`scripts/check_invites.py`·README·워크플로)
+- `gh-pages`: GitHub Pages가 게시하는 배포본(같은 정적 파일). 자동 accepting 갱신은 `gh-pages`의 `codes.json`에 커밋되면 `main`의 `codes.json`도 같이 맞춰집니다.
 
 ## 구성
 
@@ -13,7 +18,7 @@
 | `index.html` · `styles.css` · `app.js` | 정적 보드 화면 (외부 스크립트·폰트·추적 0개) |
 | `codes.json` | 공개 초대 페이지에서 `accepting:true`를 확인한 코드 목록 |
 | `scripts/check_invites.py` | `https://pickle.com/i/{code}` 를 직렬(2초 간격) GET 해서 `<script id="invite-link-data">` 의 `invite.accepting` 만 읽어 `codes.json` 갱신 |
-| `.github/workflows/check-invites.yml` | 하루 3회 06:30 / 12:30 / 20:30 KST (+ 수동 `workflow_dispatch`) 실행, 변경이 있을 때만 커밋 |
+| `.github/workflows/check-invites.yml` | 하루 3회 06:30 / 12:30 / 20:30 KST (+ 수동 `workflow_dispatch`) 실행. `published/codes.json`(gh-pages)를 갱신하고, 변경이 있을 때만 `gh-pages`에 커밋·푸시한 뒤 `main`의 `codes.json`도 동기화 |
 | `og-card.html` → `og-image.png` | 공유 미리보기 이미지 (1200×630) |
 
 ## 정직·공정 원칙
