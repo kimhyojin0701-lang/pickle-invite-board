@@ -5,7 +5,6 @@
   'use strict';
 
   var DATA_URL = 'codes.json';
-  var ISSUE_BASE = 'https://github.com/kimhyojin0701-lang/pickle-invite-board/issues/new';
   // 운영자 코드(accepting:true로 열림 확인된 동안 항상 목록 최상단 고정 순서)
   var OPERATOR_PIN_ORDER = ['7Q4BQQQXBNNR', 'LZJX5GPXS5BH', 'C24NG96ZWFWH'];
   var STORE = {
@@ -278,7 +277,7 @@
       meta.append(el('span', { text: '대가성 고지 · 운영자 초대 보상 가능' }));
     }
     if (item.via_local) {
-      meta.append(el('span', { text: '이 브라우저에만 저장 · 공용 등록은 GitHub 이슈 제안' }));
+      meta.append(el('span', { text: '이 브라우저에만 저장 · 공용 등록은 준비 중' }));
     }
     if (item.seats_note) {
       meta.append(el('span', { class: 'seats-note', text: '작성자 입력: ' + item.seats_note + '석 · 미검증' }));
@@ -566,7 +565,6 @@
     var error = $('#reg-error');
     error.hidden = true;
     error.textContent = '';
-    updateIssueLink();
     if (typeof dialog.showModal === 'function') dialog.showModal();
     else dialog.setAttribute('open', '');
     var codeInput = $('#reg-code');
@@ -703,7 +701,7 @@
       closeRegister();
       setFilter('all');
       renderBoard();
-      showToast('이 브라우저에 초대장을 저장했어요(다른 사람에게는 보이지 않아요). 공용 등록은 ‘GitHub 이슈로 등록 제안’으로 할 수 있어요.', false);
+      showToast('이 브라우저에 초대장을 저장했어요(다른 사람에게는 보이지 않아요). 공용 등록은 준비 중이에요.', false);
       var card = document.querySelector('.code-card[data-id="' + item.id + '"]');
       if (card && typeof card.scrollIntoView === 'function') {
         card.scrollIntoView({ block: 'nearest' });
@@ -809,38 +807,6 @@
     showToast('이 브라우저의 투표·등록 상태를 초기화했어요.', false);
   }
 
-  function buildIssueUrl() {
-    var serviceInput = document.querySelector('input[name="service"]:checked');
-    var service = serviceInput ? serviceInput.value : 'pickle';
-    var codeEl = $('#reg-code');
-    var urlEl = $('#reg-url');
-    var nickEl = $('#reg-nick');
-    var seatsEl = $('#reg-seats');
-    var code = codeEl ? codeEl.value.trim().toUpperCase() : '';
-    var url = urlEl ? urlEl.value.trim() : '';
-    var nick = nickEl ? nickEl.value.trim() : '';
-    var seats = seatsEl ? seatsEl.value.trim() : '';
-    var link = url || (service === 'pickle' && code && CODE_RE.test(code) ? 'https://pickle.com/i/' + code : '');
-    var title = '[초대 코드 등록 제안] ' + (code || '새 코드');
-    var lines = [
-      '공용 보드에 아래 초대 코드를 등록 제안합니다.',
-      '',
-      '- 서비스: ' + (service === 'muse' ? '뮤즈 (Muse)' : '피클 (Pickle)'),
-      '- 초대 코드: ' + (code || '(입력)'),
-      '- 초대 링크: ' + (link || '(입력)'),
-      '- 표시 이름: ' + (nick || '(없음)'),
-      '- 남은 자리(작성자 입력 · 미검증): ' + (seats ? seats + '석' : '(없음)'),
-      '',
-      '본인 초대 코드이며 공개 보드 등록에 동의합니다. accepting 상태는 운영자가 공개 초대 페이지에서 확인합니다.'
-    ];
-    return ISSUE_BASE + '?title=' + encodeURIComponent(title) + '&body=' + encodeURIComponent(lines.join('\n'));
-  }
-
-  function updateIssueLink() {
-    var link = $('#suggest-issue-link');
-    if (link) link.setAttribute('href', buildIssueUrl());
-  }
-
   function updateUrlPlaceholder() {
     var serviceInput = document.querySelector('input[name="service"]:checked');
     var urlInput = $('#reg-url');
@@ -849,7 +815,6 @@
     urlInput.setAttribute('placeholder', service === 'muse'
       ? '뮤즈 초대 링크가 있으면 https:// 로 적어 주세요'
       : '비워 두면 pickle.com/i/코드로 자동 생성');
-    updateIssueLink();
   }
 
   function bindEvents() {
@@ -878,7 +843,6 @@
     var regForm = $('#register-form');
     if (regForm) {
       regForm.addEventListener('submit', handleRegisterSubmit);
-      regForm.addEventListener('input', updateIssueLink);
     }
     var delForm = $('#delete-form');
     if (delForm) delForm.addEventListener('submit', handleDeleteSubmit);

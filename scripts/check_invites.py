@@ -37,8 +37,7 @@ MIN_INTERVAL_SEC = 1.5
 CODE_RE = re.compile(r"^[A-Z0-9-]{6,24}$")
 USER_AGENT = (
     "PickleInviteBoardChecker/1.0 "
-    "(+https://github.com/kimhyojin0701-lang/pickle-invite-board; "
-    "public invite status check, 3x/day)"
+    "(public invite status check, 3x/day)"
 )
 
 
